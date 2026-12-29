@@ -1,53 +1,28 @@
-# 🌐 Christopher Ardell – Developer Portfolio
+# Christopher Ardell: portfolio
 
-Welcome to my personal developer portfolio – a sleek, 3D-infused, interactive site built to showcase my work, skills, and global collaboration capabilities.  
-Built with **React**, **Vite**, **Chakra UI**, **Framer Motion**, and **Three.js**.
+Live at https://christopherardelll.vercel.app/
 
-🔗 **Live Site:** [https://christopherardell.vercel.app](https://christopherardell.vercel.app)
+Built with React, TypeScript and Vite, with plain CSS.
 
----
-
-## 🧰 Tech Stack
-
-- ⚛️ **React** – Component-based UI architecture  
-- ⚡ **Vite** – Super-fast development environment  
-- 🎨 **Chakra UI** – Clean, responsive UI with built-in theming  
-- 🎞 **Framer Motion** – Elegant animations and transitions  
-- 🌍 **Three.js / React Three Fiber** – Interactive 3D globe visual  
-- ☁️ **Vercel** – Deployed and optimized for speed  
-- 🌙 **Dark Mode** – Default dark mode with toggle support
-
----
-
-## 🎯 Key Features
-
-- 🧭 Smooth in-page scroll navigation
-- 🌐 Animated 3D globe with rotating arcs
-- 🖼️ Curated project showcase with gradient visual highlights
-- 🧠 Floating technology icons for visual appeal
-- 📜 Highlighted certifications and career history
-- 💌 Contact CTA with direct email integration
-- 🎨 Default **dark mode** for modern aesthetic
-
-
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Christopheryu29/portfolio-website.git
-cd portfolio-website
-```
-### 2. Install Dependencies
+## Run it
 
 ```bash
 npm install
-```
-### 3. Start the Development Server
-```
 npm run dev
 ```
 
-Open http://localhost:5173 to view it in the browser.
+Then open http://localhost:5173.
 
+## Update it
+
+- `src/Home.tsx`: the front page
+- `src/Showcase.tsx`: how each project looks on the front page
+- `src/Projects.tsx`: the project pages
+- `src/Picture.tsx`: loads a small or large copy of each picture from `public/work`
+- `src/specs.ts`: the full specification of each project
+- `src/Layout.tsx`: menu, contact section and links
+- `src/App.tsx`: decides which page to show
+- `src/Decisions.tsx`, `src/Forecast.tsx`, `src/Compare.tsx`, `src/Listings.tsx`, `src/Results.tsx` and `src/Strip.tsx`: the parts people can try
+- `src/styles.css`: colours, type and spacing
+- `index.html`, and the one in each project folder: page title and link-preview text
+- `cv/cv.html`: source of the downloadable CV. Open it in Chrome and print to PDF as `public/Christopher-Ardell-Iman-CV.pdf`

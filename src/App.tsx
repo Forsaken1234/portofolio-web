@@ -1,12 +1,34 @@
-import { Box } from "@chakra-ui/react";
-import Home from "./pages/home";
+import { useEffect } from "react";
+import Home from "./Home";
+import Layout from "./Layout";
+import { Ardell, Jift, Malware, Photobooth, Tsaitung } from "./Projects";
 
-function App() {
+const projects = [
+  { path: "/tsaitung", Page: Tsaitung, name: "Software for a fresh produce supplier" },
+  { path: "/jift", Page: Jift, name: "A household finance app" },
+  { path: "/malware", Page: Malware, name: "Fooling a malware classifier" },
+  { path: "/photobooth", Page: Photobooth, name: "A photo booth in the browser" },
+  { path: "/ardell", Page: Ardell, name: "A property listings website" },
+];
+
+export default function App() {
+  // The page is drawn after the browser first looks for the #section in the address, so go there now.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  const i = projects.findIndex((p) => location.pathname.startsWith(p.path));
+  if (i < 0) return <Layout><Home /></Layout>;
+
+  const { Page } = projects[i];
+  const next = projects[(i + 1) % projects.length];
   return (
-    <Box>
-      <Home />
-    </Box>
+    <Layout>
+      <Page />
+      <nav className="wrap next" aria-label="Projects">
+        <a href="/#work">All work</a>
+        <a href={`${next.path}/`}>Next: {next.name}</a>
+      </nav>
+    </Layout>
   );
 }
-
-export default App;
