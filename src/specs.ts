@@ -1,6 +1,119 @@
-import type { Box } from "./Spec";
+import type { ComponentProps } from "react";
+import type Spec from "./Spec";
 
-type Data = { caption: string; diagram: Box[][]; rows: [string, string[]][] };
+type Data = ComponentProps<typeof Spec>;
+
+// Alpha's systems are private: features only, no staff data, figures, addresses or incidents.
+export const alphaSpec: Data = {
+  caption: "Four systems, each with its own service and database, built with the same tools.",
+  diagram: [
+    [
+      ["Contracts", "For new staff and HR"],
+      ["Training", "For staff and HR"],
+      ["Shifts and payroll", "For store staff, managers and HR"],
+      ["Surveys", "For guests and head office"],
+    ],
+    [["Python services", "FastAPI, one for each system"], ["Queues and schedules", "Emails, reminders and nightly checks"]],
+    [
+      ["PostgreSQL", "Main database"],
+      ["Google Cloud", "Hosting, files, and BigQuery for reports"],
+      ["Lark and LINE", "Sign-in, approvals and messages"],
+    ],
+  ],
+  engineering: [
+    ["Pay that adds up", [
+      "Money is worked out in exact decimals. One shared rule rounds it, so the screen, payslip and export always agree",
+      "People who change job type, take leave or resign mid-month are paid for each part separately",
+      "Pay settings keep their start date, so a raise in November can’t change October",
+      "HR confirms staff details, bank accounts and nationality, which are then locked. Pay is worked out from the copy they confirmed, so a late change can’t slip in",
+    ]],
+    ["Two people at once", [
+      "Records are locked while they change, so two managers can’t overwrite each other",
+      "Approval requests are locked at the one point every path passes through, so a store never gets two for the same thing",
+      "Replacing a live survey happens in one step, so guests never find none, or two",
+    ]],
+    ["When other services fail", [
+      "Emails and reminders are claimed before sending, so a retry can’t send them twice",
+      "If a coupon is switched off in another system, a nightly check stops the survey offering it. If the check itself fails, nothing changes, so an outage can’t remove every reward",
+      "One failed item is set aside, and the rest of the batch still goes through",
+      "If a message can’t be delivered in Lark, HR is told, or it goes by email instead",
+    ]],
+    ["Rules turned into software", [
+      "Rest days, the monthly overtime limit, income tax and insurance follow Taiwan’s rules",
+      "Tax tables and limits are stored by year, so a new year needs new data, not new code",
+      "HR can see why someone did or didn’t get a bonus, day by day",
+    ]],
+    ["Private data", [
+      "Each person sees only the stores, people and files their role allows, and the server checks again before it saves",
+      "Important changes record who made them and when",
+      "Payslip files are exported as encrypted PDFs",
+      "The server decides when a video is finished or an exam is open, so the page can’t be tricked",
+    ]],
+    ["Speed", [
+      "Payslips load leave balances for everyone together, instead of asking the database once per person",
+      "One payroll admin page went from 2,166 database requests to 37",
+      "The training platform’s database tests went from 314 seconds to 119",
+      "Large downloads are streamed, so they don’t fill the server’s memory",
+    ]],
+    ["Proof that it works", [
+      "Tests run on every change before it can be released",
+      "Training is tested on two databases, SQLite and PostgreSQL, because they sort and compare differently",
+      "For risky rules, I break the code on purpose to check that a test fails",
+      "Changes reach a test site before the live one",
+    ]],
+  ],
+  rows: [
+    ["Shifts", [
+      "Staff mark the days they can work, want off or plan to take as leave",
+      "Shifts can’t be published until everyone has their required rest days",
+      "Managers plan shifts and see leave on the same grid",
+      "Leave and overtime requests, approved in Lark",
+      "Clock-in by phone, with a check on how accurate the location is",
+      "Clock-in, overtime and shift rules set for each group of staff",
+      "Changing a shift also updates its overtime",
+      "Overtime found from clock-ins, then sent to managers and HR for approval",
+      "Overtime import, with a preview before anything is saved",
+    ]],
+    ["Payroll", [
+      "Base pay and allowances, kept as dated versions",
+      "Labour and health insurance, pension, and income tax from the official tables",
+      "Court-ordered deductions, and unused leave carried into the next year",
+      "Insurance bills compared with payroll, person by person",
+      "Checks before pay is calculated: missing insurance, open approvals and mistyped account details",
+      "HR confirms each area in turn. It’s then locked, and unlocking needs a written reason",
+      "Payslips record the attendance rules and store used to work them out",
+      "Payslips delivered in Lark, or by email when Lark can’t reach someone",
+      "Exports for payment and reports",
+    ]],
+    ["Training", [
+      "Courses made from videos, documents and quizzes, with a final exam",
+      "Assigned to people or departments, with a deadline, or open for anyone to take",
+      "A department can be assigned with some of its teams left out",
+      "Watching is tracked in order, so skipping to the end doesn’t count",
+      "Progress, overdue courses and Excel export",
+      "Reminders in Lark, and a notice to HR when one can’t be sent",
+    ]],
+    ["Surveys", [
+      "Questions that depend on earlier answers",
+      "Analysis by date, and search across answers",
+      "Coupons chosen by brand and store, checked every night",
+      "A QR code for each store",
+      "Text answers searched across questions, with Excel export",
+      "A past survey can be copied and reused",
+    ]],
+    ["Contracts", [
+      "Contracts created from hiring approvals in Lark",
+      "Signing for the company in batches, with the seals placed automatically",
+      "A history of each contract, with reminders and resending",
+      "Access to attachments set by role",
+    ]],
+    ["Technology", [
+      "Front end: TypeScript, React, Next.js, Tailwind CSS, React Query",
+      "Back end: Python, FastAPI, SQLAlchemy, PostgreSQL",
+      "Delivery: Docker, GitHub Actions, Google Cloud Run, Cloud Tasks, BigQuery",
+    ]],
+  ],
+};
 
 // Facts taken from each project's code. Tsaitung's pricing formulas and margins are private, so they stay out.
 export const tsaitungSpec: Data = {

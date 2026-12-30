@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
+import { setTheme, useTheme } from "./theme";
 
 export const EMAIL = "christopherardell29@gmail.com";
 export const GITHUB = "https://github.com/Forsaken1234";
@@ -6,6 +8,7 @@ export const CV = "/Christopher-Ardell-Iman-CV.pdf";
 const LINKEDIN = "https://www.linkedin.com/in/余忠信-christopher-ardell-056404229";
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const other = useTheme() === "dark" ? "light" : "dark";
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -13,11 +16,13 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="wrap">
           <a className="name" href="/">Christopher Ardell Iman</a>
           <nav aria-label="Main">
-            <a href="/#experience">Experience</a>
             <a href="/#work">Work</a>
             <a href="/#about">About</a>
             <a href={CV}>CV</a>
             <a href="#contact">Contact</a>
+            <button className="theme" onClick={() => setTheme(other)} aria-label={`Use ${other} mode`} title={`Use ${other} mode`}>
+              {other === "dark" ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}
+            </button>
           </nav>
         </div>
       </header>

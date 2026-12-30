@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
+import { FiArrowRight } from "react-icons/fi";
 import {
-  SiChakraui, SiConvex, SiExpress, SiFastapi, SiFirebase, SiFramer, SiGithub, SiKeras, SiMongodb, SiMui, SiNextdotjs, SiNodedotjs, SiNumpy, SiOpencv,
+  SiChakraui, SiConvex, SiExpress, SiFastapi, SiFirebase, SiFramer, SiGithub, SiGooglecloud, SiKeras, SiMongodb, SiMui, SiNextdotjs, SiNodedotjs, SiNumpy, SiOpencv, SiPostgresql,
   SiPython, SiReact, SiReactquery, SiRedux, SiScikitlearn, SiTailwindcss, SiTensorflow, SiTypescript, SiVercel, SiZod,
 } from "react-icons/si";
 
@@ -12,6 +13,7 @@ const ICONS = {
   FastAPI: SiFastapi,
   Firebase: SiFirebase,
   "Framer Motion": SiFramer,
+  "Google Cloud": SiGooglecloud,
   Keras: SiKeras,
   "Material UI": SiMui,
   MongoDB: SiMongodb,
@@ -19,6 +21,7 @@ const ICONS = {
   "Node.js": SiNodedotjs,
   NumPy: SiNumpy,
   OpenCV: SiOpencv,
+  PostgreSQL: SiPostgresql,
   Python: SiPython,
   React: SiReact,
   "React Query": SiReactquery,
@@ -33,57 +36,46 @@ const ICONS = {
 } satisfies Record<string, IconType>;
 
 type Props = {
-  colour: "green" | "indigo" | "grey" | "coral" | "gold";
+  colour: "gold" | "green" | "cyan" | "indigo" | "grey" | "coral";
+  /** A main project: a cover of overlapping screens under the name, with the notes beside the introduction. */
+  wide?: boolean;
   href: string;
   name: string;
   kind: string;
   code?: string;
   story: [string, string][];
   tech: (keyof typeof ICONS)[];
-  demo: ReactNode;
-  tryLabel?: string;
   picture?: ReactNode;
-  note?: string;
+  /** Something to use instead of a picture, so it isn’t wrapped in a link. */
+  live?: ReactNode;
   children: ReactNode;
 };
 
-export default function Showcase({ colour, href, name, kind, code, story, tech, demo, tryLabel, picture, note, children }: Props) {
-  const [real, setReal] = useState(true);
+export default function Showcase({ colour, wide, href, name, kind, code, story, tech, picture, live, children }: Props) {
   return (
-    <article className={`show ${colour}`}>
-      <div className="stage">
-        {picture && (
-          <div className="switch" role="group" aria-label={`${name}: what to show`}>
-            <button aria-pressed={real} onClick={() => setReal(true)}>Real screens</button>
-            <button aria-pressed={!real} onClick={() => setReal(false)}>{tryLabel}</button>
+    <article className={`show ${colour}${wide ? " wide" : ""}`}>
+      {live ? <div className="pic">{live}</div> : <a className="pic" href={href} tabIndex={-1} aria-hidden="true">{picture}</a>}
+      <header>
+        <h3><a href={href}>{name}</a></h3>
+        <p>{kind}</p>
+        {code && <a className="code" href={code} aria-label={`${name} code on GitHub`}><SiGithub /></a>}
+      </header>
+      <p className="intro">{children}</p>
+      <dl className="story">
+        {story.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
           </div>
-        )}
-        {picture && real ? <a className="pic" href={href} aria-label={`View project: ${name}`}>{picture}</a> : demo}
-        {note && real && <p className="small">{note}</p>}
-      </div>
-      <div>
-        <header>
-          <h3>{name}</h3>
-          <p>{kind}</p>
-          {code && <a href={code} aria-label={`${name} code on GitHub`}><SiGithub /></a>}
-        </header>
-        <p className="intro">{children}</p>
-        <dl className="story">
-          {story.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <ul className="tech" aria-label="Built with">
-          {tech.map((t) => {
-            const Icon = ICONS[t];
-            return <li key={t}><Icon aria-hidden="true" />{t}</li>;
-          })}
-        </ul>
-        <a className="view" href={href} aria-label={`View project: ${name}`}>View project <span aria-hidden="true">→</span></a>
-      </div>
+        ))}
+      </dl>
+      <ul className="tech" aria-label="Built with">
+        {tech.map((t) => {
+          const Icon = ICONS[t];
+          return <li key={t}><Icon aria-hidden="true" />{t}</li>;
+        })}
+      </ul>
+      <a className="view" href={href} aria-label={`See how I built it: ${name}`}>See how I built it <FiArrowRight aria-hidden="true" /></a>
     </article>
   );
 }

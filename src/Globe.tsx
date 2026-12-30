@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import createGlobe from "cobe";
+import { useTheme } from "./theme";
 
 const MEDAN: [number, number] = [3.595, 98.672];
 const TAIPEI: [number, number] = [25.033, 121.565];
@@ -8,6 +9,8 @@ const CENTRE = 1.5 * Math.PI - (116 * Math.PI) / 180;
 
 export default function Globe() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const entered = useRef(false);
+  const dark = useTheme() === "dark";
 
   useEffect(() => {
     const canvas = ref.current;
@@ -24,19 +27,15 @@ export default function Globe() {
         height: canvas.offsetWidth,
         phi: CENTRE,
         theta: 0.22,
-        dark: 1,
-        diffuse: 1.3,
         mapSamples: 18000,
-        mapBrightness: 7,
-        baseColor: [0.32, 0.42, 1],
-        markerColor: [1, 1, 1],
-        glowColor: [0.12, 0.17, 0.4],
+        ...(dark
+          ? { dark: 1, diffuse: 1.3, mapBrightness: 7, baseColor: [0.32, 0.42, 1], markerColor: [1, 1, 1], glowColor: [0.12, 0.17, 0.4], arcColor: [1, 1, 1] }
+          : { dark: 0, diffuse: 1.2, mapBrightness: 1.6, baseColor: [0.93, 0.95, 1], markerColor: [0.1, 0.28, 0.9], glowColor: [0.93, 0.95, 1], arcColor: [0.1, 0.28, 0.9] }),
         markers: [
           { location: MEDAN, size: 0.035 },
           { location: TAIPEI, size: 0.05 },
         ],
         arcs: arc(1),
-        arcColor: [1, 1, 1],
         arcWidth: 0.9,
         arcHeight: 0.28,
       });
@@ -69,7 +68,8 @@ export default function Globe() {
     let start = 0;
     const draw = (now: number) => {
       start ||= now;
-      const t = (now - start) / 1000;
+      // Switching light and dark redraws the globe, but it only turns into place once.
+      const t = (now - start) / 1000 + (entered.current ? 4 : 0);
       // Turn into place, then sway so both cities stay in view.
       const enter = Math.pow(1 - Math.min(t / 2.4, 1), 3);
       if (held === null) turn *= 0.985;
@@ -93,6 +93,7 @@ export default function Globe() {
 
     return () => {
       cancelAnimationFrame(frame);
+      entered.current = start > 0;
       visible.disconnect();
       resize.disconnect();
       canvas.removeEventListener("pointerdown", down);
@@ -101,10 +102,11 @@ export default function Globe() {
       canvas.removeEventListener("pointercancel", up);
       globe.destroy();
     };
-  }, []);
+  }, [dark]);
 
   return (
-    <div className="globe">
+    // cobe wraps the canvas in its own div, so React must replace this outer one, not the canvas.
+    <div className="globe" key={String(dark)}>
       <canvas ref={ref} role="img" aria-label="Globe with an arc from Medan, Indonesia to Taipei, Taiwan" />
     </div>
   );

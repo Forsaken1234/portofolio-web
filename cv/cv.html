@@ -1,30 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Christopher Ardell Iman, CV</title><style>
-@page{size:A4;margin:14mm 16mm}*{box-sizing:border-box}body{margin:0;font:9.7pt/1.42 "Helvetica Neue",Arial,"PingFang TC",sans-serif;color:#1b141c}
-h1{font-size:21pt;letter-spacing:-.02em;margin:0}h2{font-size:11.5pt;margin:12pt 0 5pt;padding-bottom:2pt;border-bottom:1pt solid #2636a8;color:#2636a8}
-h3{font-size:10pt;margin:0;display:flex;justify-content:space-between;gap:12pt}h3 span{font-weight:400;white-space:nowrap}p{margin:2pt 0}ul{margin:2pt 0 7pt;padding-left:13pt}li{margin:1.2pt 0}a{color:inherit;text-decoration:none}section{break-inside:avoid}
+@font-face{font-family:Sora;src:url(../node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2);font-weight:100 800}
+@font-face{font-family:Inter;src:url(../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);font-weight:100 900}
+@page{size:A4;margin:9mm 14mm}*{box-sizing:border-box}body{margin:0;font:8.4pt/1.36 Inter,"PingFang TC",sans-serif;color:#2b2f3a}
+h1,h2,h3{font-family:Sora,"PingFang TC",sans-serif;color:#0e1220;letter-spacing:-.02em;margin:0;font-weight:600}h1{font-size:23pt;line-height:1.15}h2{font-size:13pt;margin:7pt 0 3.5pt}h3{font-size:9.8pt;line-height:1.25}
+p{margin:0}ul{list-style:none;margin:0;padding:0}li{position:relative;padding-left:10pt;margin-bottom:2.2pt}li::before{content:"";position:absolute;left:0;top:.5em;width:4pt;height:4pt;border-radius:50%;background:var(--c,#8a94a8)}b{color:#0e1220;font-weight:700}a{color:inherit;text-decoration:none}
+.contact{margin:3pt 0 6pt;color:#5a6172}.row{display:grid;grid-template-columns:50mm 1fr;gap:5mm;padding:4.5pt 0 2pt;border-top:.6pt solid #d9dde6;break-inside:avoid}.place{font-weight:600;color:#0e1220;margin-top:1pt}.when{color:#5a6172}.skill{padding:2.5pt 0}li,.skill p{text-wrap:pretty}.gold{--c:#e8b931}.green{--c:#88b04b}
 </style></head><body>
 <h1>Christopher Ardell Iman</h1>
-<p>余忠信 · Full-stack engineer · Taipei, Taiwan<br><a href="mailto:christopherardell29@gmail.com">christopherardell29@gmail.com</a> · <a href="https://christopherardelll.vercel.app">christopherardelll.vercel.app</a> · <a href="https://github.com/Forsaken1234">github.com/Forsaken1234</a></p>
-<p>Associate full-stack engineer at Alpha Brothmaster. Previously helped build ordering, purchasing, pricing and delivery software for a fresh produce supplier, with more than 200 merged changes.</p>
+<p class="contact">余忠信 · Full-stack engineer · Taipei, Taiwan<br><a href="mailto:christopherardell29@gmail.com">christopherardell29@gmail.com</a> · <a href="https://christopherardelll.vercel.app">christopherardelll.vercel.app</a> · <a href="https://github.com/Forsaken1234">github.com/Forsaken1234</a></p>
+<p>Full-stack engineer who builds software people use at work. <b>600+</b> merged pull requests across four systems at a restaurant group and, before that, <b>200+</b> merged changes for a fresh produce supplier.</p>
 <h2>Experience</h2>
-<h3 style="margin-bottom:8px">Associate full-stack engineer, Alpha Brothmaster <span>March 2026 to now</span></h3>
-<h3>Full-stack engineer, Tsaitung (菜蟲農食) <span>August 2025 to February 2026</span></h3><ul>
-<li>Built an automated pricing service and its interface (FastAPI, MongoDB, Next.js) for more than 1,000 products, cutting manual pricing work by about 70% according to staff.</li>
-<li>Helped build purchasing tools that show current, overdue and in-transit stock beside recommended order quantities.</li>
-<li>Added revenue and customer trend analytics, from API to dashboard.</li>
-<li>Worked with the business team on pricing strategy.</li></ul>
-<h3>Front-end engineer intern, Tsaitung (菜蟲農食) <span>July 2024 to July 2025</span></h3><ul>
-<li>Worked on the driver app’s delivery steps, with photo confirmation and automatic tickets for delivery problems.</li>
-<li>Helped rebuild the driver app in two weeks, cutting build and reload times to 30% of the original.</li>
-<li>Built customer problem reporting with image upload, which let users resolve about 80% of common issues themselves, according to user feedback.</li></ul>
-<h3>English teacher, 康耘補習班 <span>March to July 2024</span></h3><ul><li>Taught reading, writing, listening and speaking, and tracked each student’s progress.</li></ul>
+<div class="row gold"><div><h3>Associate full-stack engineer</h3><p class="place">Alpha Dining Group</p><p class="when">March 2026 to now</p></div><ul>
+<li>Cut about <b>three days</b> from monthly payroll for <b>700+ staff</b> by building the engine that handles shifts, leave, tax and insurance, as its main developer (<b>97%</b> of code changes).</li>
+<li>Cut the work of checking overtime by about <b>80%</b>. It used to take about a day, one record at a time; now the system finds it and sends it for approval.</li>
+<li>Helped HR <b>catch pay mistakes before payday</b>: the system flags missing or wrong data before pay is calculated, then locks what HR has confirmed.</li>
+<li>Took a company-wide training platform from early build to launch in <b>four months</b>, as its main developer (<b>90%</b> of code changes). HR now sees all progress in one place.</li>
+<li>Automated hiring contracts, with <b>500+</b> sent in about three months: an approved interview becomes a contract, goes to HR, then to the new hire to sign.</li>
+<li>Let HR change <b>21 attendance, overtime and bonus rules</b> without a developer.</li>
+<li>Showed stores <b>which guests became members</b> after a survey, and how soon.</li>
+<li>Automated the attendance and clock-in data sent to <b>BigQuery</b> for company reporting.</li>
+<li>Cut a payroll page’s database requests by <b>98%</b>, and wrote <b>2,500+ automated tests</b>.</li></ul></div>
+<div class="row green"><div><h3>Junior full-stack engineer</h3><p class="place">Tsaitung (菜蟲農食)</p><p class="when">August 2025 to February 2026</p></div><ul>
+<li>Cut the work of setting prices by hand by about <b>70%</b>, according to staff, by building most of a service that prices <b>1,000+ products</b> at once.</li>
+<li>Built much of the purchasing screen, where buyers can <b>see where each amount comes from</b>, change it and say why.</li>
+<li>Gave managers <b>sales trends by week and customer group</b> on one dashboard, building it from the API to the charts.</li></ul></div>
+<div class="row green"><div><h3>Front-end engineer intern</h3><p class="place">Tsaitung (菜蟲農食)</p><p class="when">July 2024 to July 2025</p></div><ul>
+<li>Helped restaurants solve about <b>80%</b> of common order problems without contacting support, going by their feedback, by building photo problem reports.</li>
+<li>Made late deliveries report themselves: the driver app opens a ticket when a driver is <b>over ten minutes</b> early or late.</li>
+<li>Cut the driver app’s build and reload times by <b>70%</b> in a two-week rebuild with the team.</li>
+<li>Built <b>order placing, card payments and records</b> in the restaurants’ ordering app.</li></ul></div>
+<div class="row "><div><h3>English teacher</h3><p class="place">康耘補習班</p><p class="when">March to July 2024</p></div><ul>
+<li>Taught reading, writing, listening and speaking, and tracked each student’s progress.</li></ul></div>
 <h2>Education</h2>
-<h3>BSc, Computer Science and Information Engineering <span>2021 to 2025</span></h3>
-<p>National Taiwan University of Science and Technology. GPA 3.81 out of 4.3. EMI Outstanding Improvement Award.<br>Courses include Research Methodology, Data Science, Multimedia Information Systems, Social Psychology and Software Engineering.</p>
-<h2>Selected projects</h2><ul>
-<li><b>PhotoboothCS</b> (React, TypeScript). Browser photo booth made with one collaborator. More than 21,000 visitors in its first month.</li>
-<li><b>Attacking and defending an image classifier</b> (Python, TensorFlow). An attack cut correct answers from 33 to 4 of 40 test images.</li>
-<li><b>JIFT</b> (Next.js, Convex, TensorFlow.js). Household finance tracker with spending alerts and predictions, extended from an open-source notes app. University special project, graded A.</li></ul>
+<div class="row "><div><h3>BSc, Computer Science and Information Engineering</h3><p class="place">National Taiwan University of Science and Technology</p><p class="when">2021 to 2025</p></div><ul>
+<li>GPA <b>3.81</b> out of 4.3, and the EMI Outstanding Improvement Award.</li>
+<li>Courses include Research Methodology, Data Science, Multimedia Information Systems, Social Psychology and Software Engineering.</li></ul></div>
+<h2>Selected projects</h2>
+<div class="row skill"><h3>PhotoboothCS</h3><p>Drew <b>21,000+</b> visitors in its first month. Made with one collaborator (React, TypeScript).</p></div>
+<div class="row skill"><h3>Malware study</h3><p>Cut a classifier’s accuracy from <b>82.5%</b> to <b>10%</b> on 40 test images (Python, TensorFlow).</p></div>
+<div class="row skill"><h3>JIFT</h3><p>Finance app extended from an open-source notes app, <b>graded A</b> (Next.js, TensorFlow.js).</p></div>
 <h2>Skills</h2>
-<p><b>Web and mobile:</b> TypeScript, React, Next.js, Tailwind CSS, Flutter<br><b>Backend and data:</b> Python, FastAPI, Node.js, Express, PostgreSQL, MongoDB, Google Cloud, Docker<br><b>Machine learning:</b> TensorFlow, scikit-learn, pandas<br><b>Languages:</b> Indonesian (first language), English (IELTS Academic 7.0, December 2025), Mandarin (TOCFL B1)</p>
+<div class="row skill"><h3>Web and mobile</h3><p>TypeScript, React, Next.js, Tailwind CSS, Flutter</p></div>
+<div class="row skill"><h3>Backend and data</h3><p>Python, FastAPI, Node.js, Express, PostgreSQL, MongoDB, Google Cloud, Docker</p></div>
+<div class="row skill"><h3>Machine learning</h3><p>TensorFlow, scikit-learn, pandas</p></div>
+<div class="row skill"><h3>Languages</h3><p>Indonesian (first language), English (IELTS Academic 7.0), Mandarin (TOCFL B1)</p></div>
 </body></html>

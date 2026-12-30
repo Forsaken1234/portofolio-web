@@ -1,13 +1,32 @@
 export type Box = [name: string, detail: string];
 
+type Rows = [label: string, points: string[]][];
+
 type Props = {
   /** Each inner list is one level of the system. A single list is drawn as steps from left to right. */
   diagram: Box[][];
   caption: string;
-  rows: [label: string, points: string[]][];
+  /** How the hard parts were solved, shown before the features. */
+  engineering?: Rows;
+  rows: Rows;
 };
 
-export default function Spec({ diagram, caption, rows }: Props) {
+function Sheet({ rows }: { rows: Rows }) {
+  return (
+    <dl className="sheet">
+      {rows.map(([label, points]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function Spec({ diagram, caption, engineering, rows }: Props) {
   const steps = diagram.length === 1;
   return (
     <section className="feature spec" id="spec">
@@ -27,16 +46,14 @@ export default function Spec({ diagram, caption, rows }: Props) {
           </li>
         ))}
       </ol>
-      <dl className="sheet">
-        {rows.map(([label, points]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>
-              <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {engineering && (
+        <>
+          <h3 className="part">How I solved the hard parts</h3>
+          <Sheet rows={engineering} />
+          <h3 className="part">What the systems do</h3>
+        </>
+      )}
+      <Sheet rows={rows} />
     </section>
   );
 }

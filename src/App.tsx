@@ -1,9 +1,11 @@
 import { useEffect } from "react";
+import { FiArrowRight } from "react-icons/fi";
 import Home from "./Home";
 import Layout from "./Layout";
-import { Ardell, Jift, Malware, Photobooth, Tsaitung } from "./Projects";
+import { Alpha, Ardell, Jift, Malware, Photobooth, Tsaitung } from "./Projects";
 
 const projects = [
+  { path: "/alpha", Page: Alpha, name: "Software for a restaurant group" },
   { path: "/tsaitung", Page: Tsaitung, name: "Software for a fresh produce supplier" },
   { path: "/jift", Page: Jift, name: "A household finance app" },
   { path: "/malware", Page: Malware, name: "Fooling a malware classifier" },
@@ -27,7 +29,7 @@ export default function App() {
       <Page />
       <nav className="wrap next" aria-label="Projects">
         <a href="/#work">All work</a>
-        <a href={`${next.path}/`}>Next: {next.name}</a>
+        <a className="view" href={`${next.path}/`}>Next: {next.name} <FiArrowRight aria-hidden="true" /></a>
       </nav>
     </Layout>
   );

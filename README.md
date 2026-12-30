@@ -22,7 +22,7 @@ Then open http://localhost:5173.
 - `src/specs.ts`: the full specification of each project
 - `src/Layout.tsx`: menu, contact section and links
 - `src/App.tsx`: decides which page to show
-- `src/Decisions.tsx`, `src/Forecast.tsx`, `src/Compare.tsx`, `src/Listings.tsx`, `src/Results.tsx` and `src/Strip.tsx`: the parts people can try
+- `src/AlphaDemo.tsx`, `src/Decisions.tsx`, `src/Forecast.tsx`, `src/Compare.tsx`, `src/Listings.tsx`, `src/Results.tsx`, `src/StoreCosts.tsx` and `src/Strip.tsx`: the parts people can try
 - `src/styles.css`: colours, type and spacing
 - `index.html`, and the one in each project folder: page title and link-preview text
 - `cv/cv.html`: source of the downloadable CV. Open it in Chrome and print to PDF as `public/Christopher-Ardell-Iman-CV.pdf`
