@@ -1,5 +1,6 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FiArrowLeft, FiClock, FiPlayCircle } from "react-icons/fi";
+import useSeen from "./useSeen";
 
 // A small working model of Alpha's systems, drawn like the real screens.
 // The people, pay and answers are invented; the overtime rates are Taiwan's.
@@ -131,6 +132,11 @@ export default function Board() {
   const [at, setAt] = useState([0, 4]);
   const [news, setNews] = useState("A shift ends up on somebody’s payslip. Choose Kelly’s rest day, Monday, and watch the pay.");
   const grid = useRef<HTMLDivElement>(null);
+  // The day that changes and the line that explains it. Either can be lower, depending on the layout.
+  const [monday, mondaySeen] = useSeen<HTMLButtonElement>({ rootMargin: "0px 0px -12% 0px" });
+  const [line, lineSeen] = useSeen<HTMLParagraphElement>({ rootMargin: "0px 0px -12% 0px" });
+  const seen = mondaySeen && lineSeen;
+  const touched = useRef(false);
   const slip = pay(weeks[who]);
   const extra = slip.net - pay(TEAM[who]).net;
 
@@ -151,6 +157,17 @@ export default function Board() {
     );
   };
 
+  // Shows itself once: Kelly's Monday is pressed as a visitor would press it, unless they get there first.
+  useEffect(() => {
+    if (!seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => {
+      if (touched.current) return;
+      monday.current?.click();
+      setNews((n) => `${n} Now try a day yourself.`);
+    }, 1900);
+    return () => clearTimeout(timer);
+  }, [seen, monday]);
+
   // One tab stop for the whole planner; the arrow keys move between days.
   const move = (e: KeyboardEvent) => {
     const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
@@ -165,7 +182,7 @@ export default function Board() {
     d === "Off" ? "protected day off" : d === "Rest" ? "rest day" : d === "Rest+" ? "working on a rest day" : `shift ${TIMES[d]}${d.endsWith("+") ? ", 2 hours over" : ""}`;
 
   return (
-    <div className="board">
+    <div className={seen ? "board seen" : "board"} onPointerDown={() => { touched.current = true; }} onKeyDown={() => { touched.current = true; }}>
       <Hire />
       <Train />
       <section className="tile schedule" aria-label="Schedule: shift planner">
@@ -181,6 +198,7 @@ export default function Board() {
               return (
                 <button
                   key={name + c}
+                  ref={name === FIRST && c === 4 ? monday : undefined}
                   className={`${time ? (d[0] === "B" ? "B" : "A") : "free"}${weeks === TEAM && name === FIRST && c === 4 ? " first" : ""}`}
                   tabIndex={r === at[0] && c === at[1] ? 0 : -1}
                   aria-label={`${name}, ${LONG[c]}: ${label(d)}`}
@@ -194,7 +212,7 @@ export default function Board() {
           ])}
         </div>
       </section>
-      <p className="status"><span role="status"><span key={news}>{news}</span></span>
+      <p className="status" ref={line}><span role="status"><span key={news}>{news}</span></span>
         {weeks !== TEAM && <button className="plain" onClick={() => { setWeeks(TEAM); setWho(FIRST); setAt([0, 4]); setNews("Back to the first plan. Choose any day and watch the pay."); }}>Start again</button>}
       </p>
       <section className="tile pay" aria-label="Pay: payslip">

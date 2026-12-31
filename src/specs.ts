@@ -152,6 +152,7 @@ export const tsaitungSpec: Data = {
       "Works in Chinese and English",
     ]],
     ["Deliveries", [
+      "Suggests a route, and lets drivers choose their own",
       "Lists the day’s stops with times and box counts",
       "Shows instructions that must be ticked before arrival",
       "Takes photos of the delivery and the signed form",
@@ -162,7 +163,7 @@ export const tsaitungSpec: Data = {
       "Most of the pricing service, and its screen",
       "Much of the purchasing screen",
       "Problem reports, order placing, card payments and records in the ordering app",
-      "The delivery steps, records and late-delivery tickets in the driver app",
+      "The design of the whole driver app, and its delivery steps, records and late-delivery tickets",
       "Sales comparison, from the API to the charts",
     ]],
     ["Quality checks", [
@@ -210,6 +211,10 @@ export const jiftSpec: Data = {
       "Up to 150 training rounds, stopping early when it no longer improves",
       "A fifth of the examples are held back to check it",
       "A separate model for income and for each spending category",
+    ]],
+    ["Advice", [
+      "Sends income and spending to OpenAI when someone asks for advice",
+      "Asks where they could spend less in each category, and shows the suggestions",
     ]],
     ["Planning", [
       "Calendar with all-day and weekly events",

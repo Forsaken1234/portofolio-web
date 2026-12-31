@@ -7,9 +7,9 @@ import { Alpha, Ardell, Jift, Malware, Photobooth, Tsaitung } from "./Projects";
 const projects = [
   { path: "/alpha", Page: Alpha, name: "Software for a restaurant group" },
   { path: "/tsaitung", Page: Tsaitung, name: "Software for a fresh produce supplier" },
-  { path: "/jift", Page: Jift, name: "A household finance app" },
   { path: "/malware", Page: Malware, name: "Fooling a malware classifier" },
   { path: "/photobooth", Page: Photobooth, name: "A photo booth in the browser" },
+  { path: "/jift", Page: Jift, name: "A household finance app" },
   { path: "/ardell", Page: Ardell, name: "A property listings website" },
 ];
 

@@ -17,6 +17,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <a className="name" href="/">Christopher Ardell Iman</a>
           <nav aria-label="Main">
             <a href="/#work">Work</a>
+            <a href="/#experience">Experience</a>
             <a href="/#about">About</a>
             <a href={CV}>CV</a>
             <a href="#contact">Contact</a>
@@ -29,7 +30,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer id="contact">
         <div className="wrap">
-          <h2>Contact</h2>
+          <h2><span className="ink">Do you study how people decide? Write to me.</span></h2>
+          <p className="invite">
+            I’d love to hear from anyone working on how people read numbers, or decide with help from software. Questions about my work are welcome too.
+          </p>
           <a className="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <p className="links">
             <a href={CV}>CV</a>

@@ -1,39 +1,7 @@
 import type { ReactNode } from "react";
-import type { IconType } from "react-icons";
 import { FiArrowRight } from "react-icons/fi";
-import {
-  SiChakraui, SiConvex, SiExpress, SiFastapi, SiFirebase, SiFramer, SiGithub, SiGooglecloud, SiKeras, SiMongodb, SiMui, SiNextdotjs, SiNodedotjs, SiNumpy, SiOpencv, SiPostgresql,
-  SiPython, SiReact, SiReactquery, SiRedux, SiScikitlearn, SiTailwindcss, SiTensorflow, SiTypescript, SiVercel, SiZod,
-} from "react-icons/si";
-
-const ICONS = {
-  "Chakra UI": SiChakraui,
-  Convex: SiConvex,
-  Express: SiExpress,
-  FastAPI: SiFastapi,
-  Firebase: SiFirebase,
-  "Framer Motion": SiFramer,
-  "Google Cloud": SiGooglecloud,
-  Keras: SiKeras,
-  "Material UI": SiMui,
-  MongoDB: SiMongodb,
-  "Next.js": SiNextdotjs,
-  "Node.js": SiNodedotjs,
-  NumPy: SiNumpy,
-  OpenCV: SiOpencv,
-  PostgreSQL: SiPostgresql,
-  Python: SiPython,
-  React: SiReact,
-  "React Query": SiReactquery,
-  "Redux Toolkit": SiRedux,
-  "scikit-learn": SiScikitlearn,
-  "Tailwind CSS": SiTailwindcss,
-  TensorFlow: SiTensorflow,
-  "TensorFlow.js": SiTensorflow,
-  TypeScript: SiTypescript,
-  Vercel: SiVercel,
-  Zod: SiZod,
-} satisfies Record<string, IconType>;
+import { SiGithub } from "react-icons/si";
+import { ICONS, type Tool } from "./icons";
 
 type Props = {
   colour: "gold" | "green" | "cyan" | "indigo" | "grey" | "coral";
@@ -44,7 +12,7 @@ type Props = {
   kind: string;
   code?: string;
   story: [string, string][];
-  tech: (keyof typeof ICONS)[];
+  tech: Tool[];
   picture?: ReactNode;
   /** Something to use instead of a picture, so it isn’t wrapped in a link. */
   live?: ReactNode;
@@ -52,15 +20,16 @@ type Props = {
 };
 
 export default function Showcase({ colour, wide, href, name, kind, code, story, tech, picture, live, children }: Props) {
+  const Name = wide ? "h2" : "h3";
   return (
     <article className={`show ${colour}${wide ? " wide" : ""}`}>
       {live ? <div className="pic">{live}</div> : <a className="pic" href={href} tabIndex={-1} aria-hidden="true">{picture}</a>}
       <header>
-        <h3><a href={href}>{name}</a></h3>
+        <Name><a href={href}>{name}</a></Name>
         <p>{kind}</p>
         {code && <a className="code" href={code} aria-label={`${name} code on GitHub`}><SiGithub /></a>}
       </header>
-      <p className="intro">{children}</p>
+      <p className="intro">{wide ? <span className="ink">{children}</span> : children}</p>
       <dl className="story">
         {story.map(([k, v]) => (
           <div key={k}>

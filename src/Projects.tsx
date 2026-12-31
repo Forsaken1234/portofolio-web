@@ -1,3 +1,4 @@
+import Payslips from "./Payslips";
 import type { ReactNode } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import AlphaDemo from "./AlphaDemo";
@@ -115,19 +116,19 @@ const alphaCompany: [number, string, string][] = [
 const alphaNumbers = [
   ["3 days", "less work on payroll each month, by our estimate"],
   ["80%", "less work checking overtime, by our estimate"],
-  ["97%", "of the changes to the main payroll code are mine"],
-  ["90%", "of the changes to the training platform are mine"],
+  ["60%+", "less HR time assigning, tracking and chasing training, by our estimate"],
+  ["22,000+", "guest survey replies in the first 10 weeks"],
 ];
 
 const alphaBest = [
   {
-    title: "The payroll engine",
-    what: "I wrote most of the code that turns shifts, clock-ins, leave, insurance, tax and bonuses into pay for more than 700 staff. Before it runs, checks list missing or wrong data, so HR can fix it before payday.",
+    title: "A new HR system, and its payroll engine",
+    what: "I led its development and wrote most of the code that turns shifts, clock-ins, leave, insurance, tax and bonuses into pay for more than 700 staff. Before it runs, checks list missing or wrong data, so HR can fix it before payday.",
     hard: "One rule can affect many others. So I built a tool that works out a past month with the old code and the new, and compares 20 amounts for every person.",
   },
   {
     title: "A training platform, taken live",
-    what: "A colleague started it in July. I took it on in August, and it went live on 30 November: courses, exams, assignments, reminders and progress for the whole company.",
+    what: "A colleague started it in July. I took it on in August, and it went live on 30 November: courses, exams, assignments, reminders and progress for the whole company. HR now spends over 60% less time assigning, tracking and chasing training.",
     hard: "A video can’t be skipped to the end, and an exam can’t be opened early. The server decides, not the page.",
   },
   {
@@ -147,7 +148,7 @@ const alphaBest = [
   },
   {
     title: "Surveys that show who joined",
-    what: "A store can see which guests weren’t members when they answered, joined afterwards, and how long that took. It can also see who hasn’t finished joining.",
+    what: "54 restaurants across 5 brands use the survey platform. I built the screens where a store reads its results and sees who joined afterwards. About 50% of non-members who answered later became members.",
     hard: "Someone may join days later. Their first answer still counts as a non-member’s, so the joining rate stays honest.",
   },
 ];
@@ -203,7 +204,7 @@ export function Alpha() {
         </Company>
 
         <Facts items={[
-          ["My role", "Associate full-stack engineer, in a team"],
+          ["My role", "Associate full-stack engineer. I led the development of the HR system"],
           ["When", "March 2026 to now"],
           ["Built with", "TypeScript, Next.js, Python, FastAPI, PostgreSQL"],
         ]} />
@@ -263,25 +264,23 @@ export function Alpha() {
           ]} />
         </Chapter>
 
-        <Chapter name="Pay" title="A payslip people can check" tech="Next.js, FastAPI, PostgreSQL, Lark. I built this page. The amounts are invented." text={<p>
-          Each person sees what they earned and what was taken off, line by line. Where a deduction has a formula,
-          it’s printed under the amount, so they can check it without asking HR. Payslips arrive in Lark, the company’s
-          chat app, or by email if Lark can’t reach someone. HR can preview any payslip before it’s sent, or export them
-          as encrypted PDFs.
+        <Chapter name="Pay" title="A payslip people can check" tech="Next.js, FastAPI, PostgreSQL, Lark. I designed and built it." text={<p>
+          The old payslip showed only amounts, so nobody could see how a deduction was worked out. I redesigned it: each
+          insurance deduction now shows its sum, and overtime shows the hours and pay at each rate. Payslips arrive in
+          Lark, the company’s chat app, or by email if Lark can’t reach someone. HR can preview any payslip before it’s
+          sent, or export them as encrypted PDFs.
         </p>}>
-          <div className="slip">
-            <Picture name="alpha-payslip" w={780} h={1432} alt="A payslip for December 2026 on a phone: earnings on the left, deductions on the right, and the take-home pay below" sizes="21rem" phone />
-          </div>
+          <Payslips />
           <section className="side payday">
           <div className="prose">
-            <h3>Finding pay charged to the wrong store</h3>
+            <h3>When a report looks right but isn’t</h3>
             <p>
-              Say Kelly moves from Riverside to Harbour and nobody records it. Riverside keeps paying for her, and every
-              report still looks normal.
+              Here’s a made-up example. Kelly moves from Riverside to Harbour, and nobody records it. Riverside keeps
+              paying for her, and its report still looks normal. Nothing on the screen says a fact is missing.
             </p>
             <p>
-              We found this kind of error when we ran the new payroll beside the old one. Cost reports now use the store
-              saved with each payslip, so a move entered late can’t change a past month.
+              That’s why cost reports use the store saved with each payslip. A move entered late can’t quietly change a
+              past month.
             </p>
             <p>
               This chart is my own idea for showing what a report doesn’t know. Whether marks like these really help
@@ -306,9 +305,14 @@ export function Alpha() {
         <section className="feature">
           <About title="What changed" tech="The time saved is our own estimate, not a timed study.">
             Monthly payroll takes about three days less. Checking overtime used to take about a day, one record at a
-            time, and now takes about 80% less work. Missing rest days are caught before shifts are published. A move entered late can’t change a past month’s
+            time, and now takes about 80% less work. HR spends over 60% less time assigning, tracking and chasing training. Missing rest days are caught before shifts are published. A move entered late can’t change a past month’s
             costs. A guest is no longer promised a coupon the nightly check knows can’t be sent.
           </About>
+        </section>
+        <section className="feature wonder">
+          <h2>The question it left me with</h2>
+          <p className="big">When a payslip shows its own sums, do people really check it, or just trust it more?</p>
+          <p>The payslip now shows how a deduction was worked out. I don’t know yet whether that helps someone spot a mistake.</p>
         </section>
         <Spec {...alphaSpec} />
       </div>
@@ -416,8 +420,8 @@ export function Tsaitung() {
             ]} />
           </Chapter>
 
-          <Chapter name="Deliver" title="The driver app" tech="React, Vite, TypeScript, Mantine. Built with teammates." text={<p>
-              Drivers follow their route on a phone. They tick off a stop’s instructions before marking it as
+          <Chapter name="Deliver" title="The driver app" tech="React, Vite, TypeScript, Mantine. Designed by me, built with teammates." text={<p>
+              I designed this app from start to finish. It suggests a route, but drivers can choose their own. They tick off a stop’s instructions before marking it as
               reached, then add photos as proof. If a delivery is early or late, the app can open a ticket for the
               operations team.
             </p>}>
@@ -448,6 +452,11 @@ export function Tsaitung() {
               with a photo, and going by their feedback, they solve about 80% of the common ones without contacting
               support. These figures come from what users told us, not from a timed study.
             </About>
+          </section>
+          <section className="feature wonder">
+            <h2>The question it left me with</h2>
+            <p className="big">When a buyer knows more than the data, how should the screen listen?</p>
+            <p>Buyers can change an amount and say why. I’d like to know when they trust the suggestion, when they don’t, and whether their notes could improve the next one.</p>
           </section>
           <Spec {...tsaitungSpec} />
         </div>
@@ -637,6 +646,11 @@ export function Malware() {
             </div>
           </Chapter>
         </div>
+        <section className="feature wonder">
+          <h2>The question it left me with</h2>
+          <p className="big">When a model is wrong and nothing looks wrong, how should a screen warn people?</p>
+          <p>The two pictures look the same to us, but the model gave different answers. A person seeing only the answer would have no reason to doubt it.</p>
+        </section>
         <Spec {...malwareSpec} />
       </div>
     </article>
@@ -665,7 +679,7 @@ export function Jift() {
         </Opening>
         <Facts items={[
           ["Project", "University special project, graded A"],
-          ["My part", "Budget tracker, summaries, predictions, calendar and tasks"],
+          ["My part", "I led a small team, and built the budget tracker, charts, alerts and predictions"],
           ["Built with", "Next.js, Convex, TensorFlow.js, 2024"],
         ]} />
 
@@ -697,7 +711,7 @@ export function Jift() {
           </Chapter>
           <Chapter name="Save" title="The rest of the year" tech="Convex, Chakra UI. The figures shown are sample data." text={<p>
               Set a savings target for the year. JIFT works out how much to save each month, and warns when the target is
-              at risk.
+              at risk. Ask for advice, and an AI assistant suggests where to cut back.
             </p>}>
             <Stage title="Saving" views={[
               { label: "Real screen", name: "jift-savings", w: 1684, h: 1300, alt: "Savings target screen with the amount still needed, a monthly suggestion and a warning", caption: "What’s still needed, and what that means each month." },
@@ -716,7 +730,7 @@ export function Jift() {
         <Lessons title="Where it falls short" items={[
           ["It warns too often", "On the “By week” screen above, it flags at least seven weeks of one year. A warning that’s nearly always on is easy to ignore."],
           ["It learns from very little", "Seven months of records give it a single example. A new household gets no estimate at all, which is when help would be most useful."],
-          ["It never says how sure it is", "It shows one figure, whether it learned from one example or thirty. A likely range would tell people how far to trust it."],
+          ["It never says how sure it is", "It shows one figure, whether it learned from one example or thirty. A likely range would tell people how far to trust it. The AI advice has the same problem: it always sounds certain."],
         ]} />
         <Spec {...jiftSpec} />
       </div>
